@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Poème interactif - Bouquet de fleurs 🗝</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Parisienne&family=Roboto&display=swap');
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #d7e8c1 0%, #f7f4d3 100%);
+    background-image:
+      url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80');
+    background-size: cover;
+    background-position: center;
+    font-family: 'Roboto', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    color: #3a3a2c;
+    text-shadow: 0 0 3px #f0f0d8cc;
+  }
+
+  .container {
+    background: rgba(255 255 255 / 0.7);
+    border-radius: 20px;
+    padding: 30px 40px;
+    max-width: 900px;
+    width: 90vw;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+  }
+
+  .flower {
+    background: #fffbea;
+    border-radius: 50%;
+    width: 250px;
+    height: 250px;
+    box-shadow:
+      inset 0 0 12px #f7da5f,
+      0 6px 15px rgba(255, 223, 0, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    transition: transform 0.4s ease;
+  }
+  .flower:hover {
+    transform: scale(1.05);
+    box-shadow:
+      inset 0 0 18px #f7da5f,
+      0 10px 25px rgba(255, 223, 0, 0.5);
+  }
+
+  .emoji {
+    font-size: 5rem;
+    transition: opacity 0.4s ease;
+  }
+
+  .text {
+    position: absolute;
+    padding: 20px 25px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    line-height: 1.5;
+    text-align: center;
+    opacity: 0;
+    max-width: 220px;
+    pointer-events: none;
+    color: #6b4f00;
+    font-family: 'Parisienne', cursive;
+    user-select: text;
+    transition: opacity 0.5s ease;
+  }
+
+  .flower.open .emoji {
+    opacity: 0;
+  }
+  .flower.open .text {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  h1 {
+    text-align: center;
+    font-family: 'Parisienne', cursive;
+    color: #705b00;
+    text-shadow: 1px 1px 4px #f0e68ccc;
+    margin-bottom: 40px;
+  }
+
+  @media (max-width: 600px) {
+    .flower {
+      width: 180px;
+      height: 180px;
+    }
+    .emoji {
+      font-size: 3.5rem;
+    }
+    .text {
+      max-width: 160px;
+      font-size: 1rem;
+      padding: 15px 18px;
+    }
+  }
+</style>
+</head>
+<body>
+  <main>
+    <h1>Mon poème en clés 🗝</h1>
+    <div class="container" id="bouquet">
+      <!-- Fleurs générées en JS -->
+    </div>
+  </main>
+
+<script>
+  const strophes = [
+    "Je suis une âme libre, un sourire en mouvement,\nCurieuse du monde, des gens, des instants.",
+    "J’aime les animaux, leur calme, leur mystère,\nIls apaisent mon cœur, me ramènent à la terre.",
+    "J’aime rire, sortir, partager des éclats,\nMe perdre en voyage, découvrir pas à pas",
+    "Des cultures nouvelles, des langues, des visages,\nQui m’ouvrent l’esprit et tournent mes pages.",
+    "Cinq années de droit, de logique, d’effort,\nDe justice, d’étude, de matins très forts.",
+    "Mais l’appel du réel, plus vaste, plus vivant,\nMe pousse aujourd’hui vers d’autres élans.",
+    "Trip Trap m’inspire, par son jeu, son éclat,\nUn monde à créer, où je guide les pas.",
+    "Je rêve d’énigmes, de rires partagés,\nD’un lieu chaleureux, vibrant de fierté.",
+    "Être Game Master, ce n’est pas un hasard,\nC’est l’art d’accueillir, d’émerveiller le soir.",
+    "Offrir du rêve avec sincérité,\nEt bâtir ensemble des instants enchantés.",
+    "Je veux m’investir, apprendre, oser,\nMettre mon énergie dans la réalité.",
+    "Et dans chaque mission, avec cœur et raison,\nTrouver le chemin de ma propre passion."
+  ];
+
+  const bouquet = document.getElementById('bouquet');
+
+  strophes.forEach((text, i) => {
+    const flower = document.createElement('div');
+    flower.classList.add('flower');
+    flower.innerHTML = `
+      <div class="emoji">🗝</div>
+      <div class="text">${text.replace(/\n/g, '<br>')}</div>
+    `;
+
+    flower.addEventListener('click', () => {
+      flower.classList.toggle('open');
+    });
+
+    bouquet.appendChild(flower);
+  });
+</script>
+
+</body>
+</html>
